@@ -1,0 +1,193 @@
+/* ===== Mr.Vee, the guide robot (colours come from each theme) ===== */
+.vee{position:fixed;left:0;top:0;z-index:200;width:104px;height:132px;transform:translate3d(var(--x,110vw),var(--y,60vh),0);transition:transform 1.5s cubic-bezier(.45,0,.2,1);touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.vee.drag{transition:none;cursor:grabbing}
+.vee .in{position:absolute;inset:0;transform:rotate(var(--sw,0deg));transform-origin:50% 12%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.vee.fly .in{transform:rotate(calc(var(--tilt,0deg) + var(--sw,0deg)))}
+.vee.drag .in{transition:none}
+.vee svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.28))}
+.vee .shadow{position:absolute;left:24%;right:24%;bottom:-10px;height:10px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px);animation:vshadow 3.4s ease-in-out infinite}
+.vee .fl{animation:vfloat 3.4s ease-in-out infinite;transform-origin:60px 80px}
+.vee .s1{stop-color:var(--vee-shell1)}.vee .s2{stop-color:var(--vee-shell2)}
+.vee .shell{fill:url(#veeShell)}
+.vee .scr{fill:var(--vee-screen)}
+.vee .ear{fill:var(--vee-acc)}
+.vee .bulb{fill:var(--vee-acc);animation:vbulb 1.8s ease-in-out infinite}
+.vee .wire,.vee .limb{fill:none;stroke:var(--vee-shell2);stroke-width:4;stroke-linecap:round}
+.vee .hand{fill:var(--vee-shell1);stroke:var(--vee-shell2);stroke-width:2}
+.vee .blush{fill:var(--vee-blush);opacity:.75}
+.vee .eye,.vee .ef{fill:var(--vee-eye)}
+.vee .ln{fill:none;stroke:var(--vee-eye);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.vee .mo{fill:var(--vee-eye)}
+.vee .hi{fill:#fff}
+.vee .belly{fill:var(--vee-screen)}
+.vee .heart{fill:var(--vee-acc);transform-box:fill-box;transform-origin:center;animation:vbeat 1.4s ease-in-out infinite}
+.vee .glow{fill:var(--vee-acc);opacity:.45;filter:blur(5px);transform-box:fill-box;transform-origin:center;animation:vglow 1.2s ease-in-out infinite alternate}
+.vee .ant{transform-origin:60px 24px;animation:vant 2.6s ease-in-out infinite}
+.vee .eyes{transition:transform .12s}
+.vee .eye{transform-box:fill-box;transform-origin:center;animation:vblink 4.6s infinite}
+.vee .arm-l{transform-origin:34px 96px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.vee .arm-r{transform-origin:86px 96px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.vee .f{opacity:0;transition:opacity .18s}
+.vee[data-e=normal] .f-normal,.vee[data-e=happy] .f-happy,.vee[data-e=love] .f-love,.vee[data-e=wow] .f-wow,.vee[data-e=think] .f-think,.vee[data-e=check] .f-check,.vee[data-e=sleep] .f-sleep,.vee[data-e=wink] .f-wink,.vee[data-e=sad] .f-sad,.vee[data-e=star] .f-star,.vee[data-e=dizzy] .f-dizzy,.vee[data-e=scared] .f-scared,.vee[data-e=laugh] .f-laugh,.vee[data-e=angry] .f-angry,.vee[data-e=shy] .f-shy,.vee[data-e=cool] .f-cool,.vee[data-e=silly] .f-silly{opacity:1}
+.vee .mag{opacity:0;transform:translate(26px,46px) rotate(30deg);transform-origin:96px 80px;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.vee[data-e=check] .mag{opacity:1;transform:none}
+.vee[data-e=check] .arm-r{transform:rotate(-58deg)}
+.vee .lens{fill:rgba(255,255,255,.16);stroke:var(--vee-shell2);stroke-width:4.5}
+.vee .handle{stroke:var(--vee-acc);stroke-width:7;stroke-linecap:round}
+.vee .scan{fill:var(--vee-eye);opacity:0}
+.vee[data-e=check] .scan{animation:vscan 1.1s linear infinite}
+.vee[data-e=check] .bigeye{animation:vpeer 1.6s ease-in-out infinite}
+.vee .dots{opacity:0}.vee .dots circle{fill:var(--vee-acc)}
+.vee[data-e=think] .dots{opacity:1}
+.vee[data-e=think] .dots circle{animation:vdot 1s infinite}
+.vee .dots circle:nth-child(2){animation-delay:.15s}.vee .dots circle:nth-child(3){animation-delay:.3s}
+.vee .zz{opacity:0;font:800 14px var(--display,sans-serif);fill:var(--vee-acc)}
+.vee[data-e=sleep] .zz{animation:vzz 2.4s infinite}
+.vee[data-e=sleep] .zz.b{animation-delay:1.2s}
+.vee[data-e=sleep] .fl{animation-duration:6s}
+.vee .drop{fill:#8fd3ff}
+.vee[data-e=sad] .drop{animation:vdrop 1.4s ease-in infinite}
+.vee[data-e=star] .f-star polygon{transform-box:fill-box;transform-origin:center;animation:vspin 2s linear infinite}
+.vee[data-e=love] .f-love path{transform-box:fill-box;transform-origin:center;animation:vbeat .7s ease-in-out infinite}
+.vee.wave .arm-l{animation:vwave .42s ease-in-out 4 alternate}
+.vee.hop .fl{animation:vhop .5s cubic-bezier(.34,1.56,.64,1) 2}
+.vee.spin .in{animation:vflip .9s cubic-bezier(.65,0,.35,1)}
+.vee.shake .in{animation:vshake .5s}
+.vee .tag{position:absolute;left:50%;bottom:-34px;transform:translate(-50%,6px);padding:4px 10px;border-radius:999px;background:var(--vee-bub-bg);color:var(--vee-bub-ink);font:700 12px var(--body,sans-serif);white-space:nowrap;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.vee:hover .tag,.vee:focus-visible .tag{opacity:1;transform:translate(-50%,0)}
+.vee:focus-visible{outline:2px solid var(--vee-acc);outline-offset:6px;border-radius:30px}
+.vfx{position:fixed;z-index:201;pointer-events:none;font-size:18px;color:var(--vee-acc);animation:vfx 1.2s cubic-bezier(.22,1,.36,1) forwards}
+.vfx svg{width:18px;height:18px;fill:currentColor}
+@keyframes vfloat{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+@keyframes vshadow{50%{transform:scale(.78);opacity:.6}}
+@keyframes vbulb{50%{filter:drop-shadow(0 0 6px var(--vee-acc)) brightness(1.3)}}
+@keyframes vbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+@keyframes vglow{to{opacity:.85;transform:scaleX(1.25)}}
+@keyframes vant{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes vblink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+@keyframes vscan{0%{opacity:.5;transform:translateY(0)}100%{opacity:0;transform:translateY(50px)}}
+@keyframes vpeer{0%,100%{transform:translate(0,0)}35%{transform:translate(-3px,1px)}70%{transform:translate(2px,-2px)}}
+@keyframes vdot{50%{transform:translateY(-4px);opacity:.4}}
+@keyframes vzz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px) scale(1.2)}}
+@keyframes vdrop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@keyframes vwave{from{transform:rotate(10deg)}to{transform:rotate(120deg)}}
+@keyframes vhop{50%{transform:translateY(-24px) scale(1.04,.96)}}
+@keyframes vflip{0%{transform:none}50%{transform:rotate(-180deg) scale(1.15)}100%{transform:rotate(-360deg)}}
+@keyframes vshake{20%,60%{transform:translateX(-6px) rotate(-4deg)}40%,80%{transform:translateX(6px) rotate(4deg)}}
+@keyframes vfx{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+
+/* extra reactions */
+.vee[data-e=dizzy] .sp{transform-box:fill-box;transform-origin:center;animation:vspin .8s linear infinite}
+.vee[data-e=dizzy] .fl{animation:vdizzy 1.2s ease-in-out infinite}
+.vee[data-e=scared] .drop{animation:vdrop 1s ease-in infinite}
+.vee[data-e=scared] .fl{animation:vtremble .12s linear infinite}
+.vee[data-e=laugh] .fl{animation:vlaugh .25s ease-in-out infinite}
+.vee.drag .arm-l{transform:rotate(130deg)}.vee.drag .arm-r{transform:rotate(-130deg)}
+.vee.drag .ant{animation-duration:.4s}
+.vee.drag .shadow{transform:scale(.5);opacity:.3}
+.vee.squish .fl{animation:vsquish .35s cubic-bezier(.34,1.56,.64,1)}
+.vee.jelly .fl{animation:vjelly .7s cubic-bezier(.34,1.56,.64,1)}
+.vee.land .fl{animation:vland .6s cubic-bezier(.34,1.56,.64,1)}
+.vee.flip .in{animation:vbflip 1s cubic-bezier(.45,0,.2,1)}
+.vee.dance .fl{animation:vdance .5s ease-in-out 5 alternate}.vee.dance .arm-l{animation:vwave .25s ease-in-out 10 alternate}.vee.dance .arm-r{animation:vwaver .25s ease-in-out 10 alternate}
+.vee.yawn .fl{animation:vyawn 1.6s ease-in-out}
+.vee.zap .bulb{animation:vzap .12s steps(2) 8;fill:#fff}.vee.zap .in{animation:vtremble .1s linear 8}
+.vee.peek .in{animation:vpeek 2.6s ease-in-out}
+.vee.juggle .arm-l{animation:vwave .38s ease-in-out 6 alternate}.vee.juggle .arm-r{animation:vwaver .38s ease-in-out 6 alternate .19s}
+@keyframes vdizzy{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-4px)}}
+@keyframes vtremble{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+@keyframes vlaugh{50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes vsquish{40%{transform:scale(1.14,.84) translateY(10px)}}
+@keyframes vjelly{25%{transform:scale(1.12,.9)}50%{transform:scale(.92,1.1)}75%{transform:scale(1.04,.97)}}
+@keyframes vland{0%{transform:scale(1.15,.82) translateY(12px)}50%{transform:scale(.94,1.08) translateY(-10px)}}
+@keyframes vbflip{0%{transform:none}30%{transform:translateY(-50px) rotate(0)}70%{transform:translateY(-50px) rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes vdance{from{transform:translateX(-6px) rotate(-8deg)}to{transform:translateX(6px) rotate(8deg) translateY(-6px)}}
+@keyframes vwaver{from{transform:rotate(-10deg)}to{transform:rotate(-120deg)}}
+@keyframes vyawn{30%,60%{transform:scale(1.06,.94) rotate(-4deg)}}
+@keyframes vzap{50%{fill:#78e6ff}}
+@keyframes vpeek{20%,45%{transform:translateX(-14px) rotate(-10deg)}60%,85%{transform:translateX(14px) rotate(10deg)}}
+
+/* click reactions: mood screens and pop-up signs */
+.vee .scr{transition:fill .4s}
+.vee[data-e=angry] .scr{fill:#3a1216}.vee[data-e=angry] .fl{animation:vtremble .1s linear 6}
+.vee[data-e=angry] .ear,.vee[data-e=angry] .bulb{fill:#ff4040}
+.vee .blush{transition:opacity .3s,transform .4s;transform-box:fill-box;transform-origin:center}
+.vee[data-e=shy] .blush{opacity:1;transform:scale(1.6,1.3)}
+.vee[data-e=shy] .in{transform:rotate(calc(var(--sw,0deg) - 8deg))}
+.vee[data-e=cool] .f-cool{animation:vcool .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vcool{from{transform:translateY(-16px);opacity:0}}
+.vsign{position:absolute;left:62%;top:-18px;z-index:2;min-width:30px;padding:3px 9px;border-radius:12px 12px 12px 3px;background:var(--sc,#FFD21F);color:#14181d;font:800 15px/1.2 var(--sub,sans-serif);text-align:center;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:0;transform:scale(.3) translateY(10px);pointer-events:none}
+.vsign.on{animation:vsign 1.9s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes vsign{0%{opacity:0;transform:scale(.3) translateY(10px) rotate(-12deg)}15%{opacity:1;transform:scale(1.15) translateY(-4px) rotate(4deg)}25%{transform:scale(1) translateY(0) rotate(0)}80%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-18px) scale(.9)}}
+
+/* props for tasks and stunts */
+.vee .prop{opacity:0;transition:opacity .25s;pointer-events:none}
+.vee.p-wrench .pr-wrench,.vee.p-broom .pr-broom,.vee.p-roller .pr-roller,.vee.p-cloth .pr-cloth,.vee.p-sign .pr-sign,.vee.p-laptop .pr-laptop,.vee.p-boost .pr-boost{opacity:1}
+.vee .wr{transform-origin:100px 120px;animation:vwrench .38s ease-in-out infinite alternate}
+.vee.t-fix .arm-r{animation:vwaver .38s ease-in-out infinite alternate}
+.vee .bm{transform-origin:100px 100px;animation:vsweep .4s ease-in-out infinite alternate}
+.vee.t-sweep .fl{animation:vdance .4s ease-in-out infinite alternate}
+.vee .rl{transform-origin:100px 120px;animation:vroll .3s ease-in-out infinite alternate}
+.vee .cl{transform-box:fill-box;transform-origin:center;animation:vwipe .25s ease-in-out infinite alternate}
+.vee.t-polish .arm-r{animation:vwaver .25s ease-in-out infinite alternate}
+.vee .flag{transform-origin:20px 35px;animation:vflag .5s ease-in-out infinite alternate}
+.vee.t-sign .arm-l{transform:rotate(60deg)}
+.vee.t-sign .fl{animation:vhop .6s cubic-bezier(.34,1.56,.64,1) infinite}
+.vee .code{animation:ldpulse .5s steps(2) infinite}
+.vee.t-type .arm-l{animation:vtype .18s ease-in-out infinite alternate}.vee.t-type .arm-r{animation:vtype .18s ease-in-out infinite alternate-reverse}
+.vee.t-type .mag{display:none}
+.vee .fm{transform-box:fill-box;transform-origin:50% 0;animation:vflame .12s ease-in-out infinite alternate}
+.vee.t-boost .in{filter:drop-shadow(0 0 18px rgba(255,176,46,.7))}
+.vee.t-boost .arm-l{transform:rotate(-40deg)}.vee.t-boost .arm-r{transform:rotate(40deg)}
+.vee.bounce3 .fl{animation:vbounce 1.8s cubic-bezier(.3,0,.4,1)}
+.vpaint{position:fixed;z-index:199;height:18px;width:0;border-radius:9px;background:var(--vee-acc,#FFD21F);box-shadow:0 0 0 3px rgba(0,0,0,.08);pointer-events:none;animation:vpaint 4.2s cubic-bezier(.22,1,.36,1) forwards;transform:rotate(-2deg)}
+@keyframes vpaint{0%{width:0;opacity:1}40%{width:min(300px,60vw);opacity:1}80%{opacity:1}100%{width:min(300px,60vw);opacity:0}}
+@keyframes vwrench{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
+@keyframes vsweep{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+@keyframes vroll{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes vwipe{from{transform:translate(-4px,-3px) rotate(-10deg)}to{transform:translate(4px,3px) rotate(10deg)}}
+@keyframes vflag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes vtype{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
+@keyframes vflame{from{transform:scaleY(.75)}to{transform:scaleY(1.2)}}
+@keyframes vbounce{0%,100%{transform:none}12%{transform:scale(1.15,.82) translateY(10px)}25%{transform:translateY(-70px) rotate(-180deg)}38%{transform:scale(1.15,.82) translateY(10px)}52%{transform:translateY(-90px) rotate(180deg)}66%{transform:scale(1.15,.82) translateY(10px)}80%{transform:translateY(-50px)}90%{transform:scale(1.08,.9) translateY(6px)}}
+
+/* speech bubble */
+.vbub{position:fixed;z-index:202;left:0;top:0;width:min(300px,calc(100vw - 28px));padding:16px 18px;border-radius:22px;background:var(--vee-bub-bg);color:var(--vee-bub-ink);font:500 15px/1.55 var(--body,sans-serif);box-shadow:0 24px 60px rgba(0,0,0,.3);opacity:0;transform:translateY(10px) scale(.92);transition:opacity .3s,transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.vbub.on{opacity:1;transform:none;pointer-events:auto}
+.vbub b{color:var(--vee-bub-acc);font-weight:700}
+.vbub .who{display:block;font-weight:800;font-size:13px;opacity:.6;margin-bottom:4px}
+.vbub .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vbub .acts button{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:700 14px var(--body,sans-serif);cursor:pointer;opacity:.85}
+.vbub .acts button.p{background:var(--vee-bub-ink);color:var(--vee-bub-bg);border-color:var(--vee-bub-ink);opacity:1}
+.vbub .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:inherit;opacity:.5;font-size:18px;cursor:pointer}
+
+/* chat */
+.vchat{position:fixed;right:18px;bottom:18px;z-index:210;width:min(390px,calc(100vw - 20px));height:min(580px,calc(100vh - 36px));display:flex;flex-direction:column;border-radius:28px;background:var(--chat-bg);color:var(--chat-ink);border:1px solid var(--chat-line);box-shadow:0 40px 90px rgba(0,0,0,.35);font-family:var(--body,sans-serif);opacity:0;transform:translateY(24px) scale(.95);transform-origin:bottom right;pointer-events:none;transition:.5s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.vchat.on{opacity:1;transform:none;pointer-events:auto}
+.vchat header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--chat-line)}
+.vchat .av{width:44px;height:44px;border-radius:14px;background:var(--vee-screen);display:grid;place-items:center;overflow:hidden}
+.vchat .av svg{width:40px;height:40px}
+.vchat header b{display:block;font:700 17px var(--display,sans-serif)}
+.vchat header small{font-size:13px;opacity:.7}
+.vchat header small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vee-acc);margin-right:6px;vertical-align:1px}
+.vchat header button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--chat-line);background:none;color:inherit;cursor:pointer;font-size:18px}
+.vchat .log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.vmsg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.55;animation:vin .45s cubic-bezier(.22,1,.36,1) both}
+.vmsg.b{background:var(--chat-b);border-bottom-left-radius:6px}
+.vmsg.u{align-self:flex-end;background:var(--chat-u);color:var(--chat-u-ink);border-bottom-right-radius:6px}
+.vmsg a{color:inherit;font-weight:700}
+.vmsg b{font-weight:700}
+@keyframes vin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.vtyping span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:currentColor;opacity:.5;animation:vdot 1s infinite}
+.vtyping span:nth-child(2){animation-delay:.15s}.vtyping span:nth-child(3){animation-delay:.3s}
+.vchat .qs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.vchat .qs button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--chat-line);background:none;color:inherit;font:600 13.5px var(--body,sans-serif);cursor:pointer;opacity:.85}
+.vchat .qs button:hover{opacity:1;border-color:var(--vee-acc)}
+.vchat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--chat-line)}
+.vchat input{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--chat-line);background:transparent;color:inherit;font:16px var(--body,sans-serif);padding:0 16px}
+.vchat input:focus{outline:none;border-color:var(--vee-acc)}
+.vchat form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--vee-acc);color:var(--vee-screen);cursor:pointer;font-weight:800;font-size:18px}
+.vchat .note{font-size:12px;opacity:.55;text-align:center;padding:0 12px 10px}
+@media(max-width:600px){.vee{width:78px;height:100px}}
+@media (prefers-reduced-motion:reduce){.vee *,.vee,.vbub,.vchat{animation:none!important;transition:none!important}}

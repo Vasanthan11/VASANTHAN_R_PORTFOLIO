@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Development work | Vasanthan R</title>
+<meta name="claude:search" content="Bold web development portfolio in storm gray and sun yellow: websites, web apps, landing pages, dashboards and automation scripts with filters, search and detail views. A cute robot guide called Mr.Vee reacts to what you look at.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="vee.css">
+<script>window.THEME={name:'storm',art:['#1c2229','#5b6875','#DCE7F0','#FFD21F','#8fa3b5'],cardRv:'wipe',svcRv:'up',xpRv:'up',awRv:'up',ceRv:'up',tilt:false,leave:800,loaderOut:500,smooth:true}</script>
+<script>window.CAT_SAY={"Website": "Full websites: responsive, animated and accessible.", "Web app": "Interactive apps, many built with React.", "Landing page": "Landing pages designed to convert.", "Automation": "His secret weapon: scripts and Power Apps that kill repetitive work.", "Dashboard": "Data dashboards, backed by his Databricks certification."}</script>
+</head>
+<body data-kind="v" data-intro="This is the <b>dev lab</b>: live websites and web apps. Tap a card, then hit <b>View live</b>!" data-vee=".88,.6">
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html"><span class="lm">V</span>Vasanthan</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <ul><li><a href="index.html#about">About</a></li><li><a href="design.html">Design</a></li><li><a href="development.html" class="on" aria-current="page">Development</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#certs">Certifications</a></li></ul>
+  <a class="btn pri" href="index.html#contact" data-love>Hire me</a>
+</nav>
+
+<header class="phead" data-bot=".88,.55">
+  <canvas class="rain2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow" data-rv="blur"><i></i>Portfolio · Development</span>
+    <h1 data-split="chars">Dev <em>lab</em></h1>
+    <p class="lead" data-rv="blur" style="--d:.3s">Websites, web apps, landing pages, data dashboards and automation scripts: fast, responsive, animated and built to last.</p>
+    <div class="cnt" id="cnt" data-rv="up" style="--d:.4s"></div>
+  </div>
+</header>
+
+<div class="listbar"><div class="wrap filters" id="flt" role="toolbar" aria-label="Filter projects"></div></div>
+<main class="wrap">
+  
+  <div class="gridp" id="grid"></div>
+  <p class="empty" id="empty" hidden>No projects match that search.</p>
+</main>
+
+<section class="cta" data-say="Liked something? The next step is easy: say hello!" data-e="love" data-bot=".5,.78">
+  <div class="wrap">
+    <h2 data-split="words">Built to <em>perform.</em></h2>
+    <p class="lead" data-rv="blur">Pixel-true builds that look exactly like the design, because the same person made both.</p>
+    <div class="row" data-rv="up"><a class="btn pri" href="index.html#contact" data-love>Start a project</a><a class="btn ghost" href="design.html">See design work</a></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="bigname" data-split="chars" aria-hidden="true">Vasanthan</div><div class="wrap"><span>© <span id="yr"></span> Vasanthan R. Designed &amp; coded by me, guided by Mr.Vee.</span><nav><a href="design.html">Design</a><a href="development.html">Development</a><a href="index.html#contact">Contact</a></nav></div></footer>
+
+<script src="data.js"></script>
+<script src="vee.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="core.js"></script>
+<script>{const c=document.querySelector('.rain2'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let D=[],W,H;const rs=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight;D=Array.from({length:Math.floor(W*H/7000)},()=>({x:Math.random()*W*1.3,y:Math.random()*H,l:Math.random()*16+8,v:Math.random()*6+9}))};new ResizeObserver(rs).observe(c);(function f(){requestAnimationFrame(f);if(!W)return;x.clearRect(0,0,W,H);x.strokeStyle='rgba(220,231,240,.22)';x.lineWidth=1;x.beginPath();D.forEach(p=>{if(!R){p.y+=p.v;p.x-=p.v*.28}if(p.y>H){p.y=-p.l;p.x=Math.random()*W*1.3}x.moveTo(p.x,p.y);x.lineTo(p.x+p.l*.28,p.y-p.l)});x.stroke()})()}</script>
+</body>
+</html>
