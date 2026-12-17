@@ -18,7 +18,7 @@ window.SITE = {
   location: "Coimbatore, Tamil Nadu, India",
   linkedin: "https://www.linkedin.com/in/vasanthanr11/",
   behance: "https://www.behance.net/vasanthanr2",
-  photo: "images/vasanthan.jpg", // YOUR FRONT-SCREEN IMAGE (robot version on hover: images/vasanthan-cyborg.jpg)
+  photo: "images/vasanthan.png", // YOUR FRONT-SCREEN IMAGE (robot version on hover: images/vasanthan-cyborg.jpg)
   resume: "files/Vasanthan_R_Resume.pdf"
 };
 
